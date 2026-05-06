@@ -1,0 +1,109 @@
+<view class="page">
+  <view class="page-title">【PAIR-V3 已生效】双人合盘联调页</view>
+  <view class="title">双人合盘</view>
+  <view class="desc">A 方和 B 方都可以直接填写，不需要先去单人页保存资料。创建后即可继续计算合盘、拉取预览和完整报告。</view>
+
+  <view class="section">
+    <view class="section-title">A 方资料</view>
+    <view class="field">
+      <view class="label">A 方昵称</view>
+      <input class="input" placeholder="请输入 A 方昵称" value="{{aName}}" bindinput="onANameInput" />
+    </view>
+    <view class="field">
+      <view class="label">A 方性别</view>
+      <picker mode="selector" range="{{aGenderOptions}}" value="{{aGenderIndex}}" bindchange="onAGenderChange">
+        <view class="picker">{{genderLabelMap[aGenderOptions[aGenderIndex]]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">A 方出生日期</view>
+      <picker mode="date" value="{{aBirthDate}}" bindchange="onABirthDateChange">
+        <view class="picker">{{aBirthDate}}</view>
+      </picker>
+    </view>
+    <view class="field switch-row">
+      <view class="label">A 方是否知道出生时间</view>
+      <switch checked="{{aIsTimeKnown}}" bindchange="onATimeKnownChange" />
+    </view>
+    <view class="field" wx:if="{{aIsTimeKnown}}">
+      <view class="label">A 方出生时间</view>
+      <picker mode="time" value="{{aBirthTime}}" bindchange="onABirthTimeChange">
+        <view class="picker">{{aBirthTime}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">A 方出生城市</view>
+      <input class="input" placeholder="请输入 A 方出生城市" value="{{aBirthCity}}" bindinput="onABirthCityInput" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">B 方资料</view>
+    <view class="field">
+      <view class="label">B 方昵称</view>
+      <input class="input" placeholder="请输入 B 方昵称" value="{{bName}}" bindinput="onBNameInput" />
+    </view>
+    <view class="field">
+      <view class="label">B 方性别</view>
+      <picker mode="selector" range="{{bGenderOptions}}" value="{{bGenderIndex}}" bindchange="onBGenderChange">
+        <view class="picker">{{genderLabelMap[bGenderOptions[bGenderIndex]]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">B 方出生日期</view>
+      <picker mode="date" value="{{bBirthDate}}" bindchange="onBBirthDateChange">
+        <view class="picker">{{bBirthDate}}</view>
+      </picker>
+    </view>
+    <view class="field switch-row">
+      <view class="label">B 方是否知道出生时间</view>
+      <switch checked="{{bIsTimeKnown}}" bindchange="onBTimeKnownChange" />
+    </view>
+    <view class="field" wx:if="{{bIsTimeKnown}}">
+      <view class="label">B 方出生时间</view>
+      <picker mode="time" value="{{bBirthTime}}" bindchange="onBBirthTimeChange">
+        <view class="picker">{{bBirthTime}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">B 方出生城市</view>
+      <input class="input" placeholder="请输入 B 方出生城市" value="{{bBirthCity}}" bindinput="onBBirthCityInput" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">关系类型</view>
+    <picker mode="selector" range="{{relationOptions}}" value="{{relationIndex}}" bindchange="onRelationChange">
+      <view class="picker">{{relationLabelMap[relationOptions[relationIndex]]}}</view>
+    </picker>
+  </view>
+
+  <view class="section">
+    <view class="section-title">联调按钮组</view>
+    <view class="btn primary" bindtap="onCreatePairProfile" loading="{{saving}}">创建双人资料</view>
+    <view class="btn" bindtap="onCalculateCompatibility" loading="{{calculatingCompatibility}}">计算合盘</view>
+    <view class="btn" bindtap="onGetPreviewReport" loading="{{generatingPreviewReport}}">获取预览报告</view>
+    <view class="btn" bindtap="onGetFullReport" loading="{{generatingFullReport}}">获取完整报告</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">当前状态</view>
+    <view class="meta-text">双人资料 ID：{{pairId || '暂无'}}</view>
+    <view class="meta-text">完整报告解锁：{{unlocked ? '已解锁' : '未解锁'}}</view>
+    <view class="meta-text">{{loadedText || '等待操作'}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">调试区</view>
+    <view class="debug-title">最近双人资料原始返回</view>
+    <view class="code-block">{{latestPairRawText || '暂无数据'}}</view>
+    <view class="debug-title">合盘计算原始返回</view>
+    <view class="code-block">{{compatibilityRawText || '暂无数据'}}</view>
+    <view class="debug-title">预览报告原始返回</view>
+    <view class="code-block">{{previewRawText || '暂无数据'}}</view>
+    <view class="debug-title">完整报告权限原始返回</view>
+    <view class="code-block">{{fullAccessRawText || '暂无数据'}}</view>
+    <view class="debug-title">完整报告原始返回</view>
+    <view class="code-block">{{fullReportRawText || '暂无数据'}}</view>
+  </view>
+</view>

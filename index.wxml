@@ -1,0 +1,127 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-glow hero-glow-left"></view>
+    <view class="hero-glow hero-glow-right"></view>
+
+    <view class="hero-badge">单人结果总览</view>
+    <view class="hero-title">{{reportTitle || '你的星盘画像'}}</view>
+    <view class="hero-identity">{{identityLine || '正在整理你的核心星盘身份'}}</view>
+    <view class="hero-subtitle">{{identitySubtitle || '先看清你的核心气质，再进入更深的解读。'}}</view>
+
+    <view class="identity-chip-row">
+      <view class="identity-chip">
+        <view class="identity-chip-label">太阳</view>
+        <view class="identity-chip-value">{{sunSign || '暂无'}}</view>
+      </view>
+      <view class="identity-chip">
+        <view class="identity-chip-label">月亮</view>
+        <view class="identity-chip-value">{{moonSign || '暂无'}}</view>
+      </view>
+      <view class="identity-chip">
+        <view class="identity-chip-label">上升</view>
+        <view class="identity-chip-value">{{ascendant || '暂无'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="persona-card">
+    <view class="persona-kicker">整体印象</view>
+    <view class="persona-title">{{personaTitle || '你的整体气质'}}</view>
+    <view class="persona-summary">{{personaSummary || '你会先通过气质和节奏被别人识别，再慢慢让人看到更深的部分。'}}</view>
+    <view class="persona-meta">{{personaMeta || '你的盘面更适合先看整体氛围，再进入细节解读。'}}</view>
+  </view>
+
+  <view class="section" wx:if="{{summaryTags.length}}">
+    <view class="section-head">
+      <view class="section-title">一眼标签</view>
+      <view class="section-desc">这些词更像别人接触你后，会很快感受到的东西。</view>
+    </view>
+    <view class="tag-strip">
+      <view class="summary-tag" wx:for="{{summaryTags}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">四维趋势</view>
+      <view class="section-desc">先看你在哪些人生维度，更容易表现出自己的倾向。</view>
+    </view>
+    <view class="trend-grid">
+      <view class="trend-card trend-card-{{item.tone}}" wx:for="{{trendCards}}" wx:key="key">
+        <view class="trend-card-top">
+          <view class="trend-label">{{item.title}}</view>
+          <view class="trend-level">{{item.level}}</view>
+        </view>
+        <view class="trend-bar">
+          <view class="trend-bar-fill trend-bar-fill-{{item.tone}}" style="width: {{item.score}}%;"></view>
+        </view>
+        <view class="trend-desc">{{item.description}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{chartImageUrl}}">
+    <view class="section-head">
+      <view class="section-title">你的盘面轮廓</view>
+      <view class="section-desc">这是一张更适合配合后续深度解读一起看的星盘图。</view>
+    </view>
+    <view class="chart-card">
+      <image class="chart-image" src="{{chartImageUrl}}" mode="widthFix"></image>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">人格标签宫格</view>
+      <view class="section-desc">这些标签来自你盘面里的核心组合，适合快速截图和分享。</view>
+    </view>
+    <view class="trait-grid">
+      <view class="trait-card trait-card-{{item.tone}}" wx:for="{{traitCards}}" wx:key="title">
+        <view class="trait-title">{{item.title}}</view>
+        <view class="trait-source">{{item.source}}</view>
+        <view class="trait-desc">{{item.description}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{aspectRows.length}}">
+    <view class="section-head">
+      <view class="section-title">关键互动线索</view>
+      <view class="section-desc">不是所有细节都要先看，但这些线索很值得记住。</view>
+    </view>
+    <view class="aspect-list">
+      <view class="aspect-item" wx:for="{{aspectRows}}" wx:key="title">
+        <view class="aspect-title">{{item.title}}</view>
+        <view class="aspect-desc">{{item.description}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">继续深入看看</view>
+      <view class="section-desc">总览页先帮你抓重点，下面这些入口更适合继续往深处看。</view>
+    </view>
+    <view class="entry-list">
+      <view class="entry-card" wx:for="{{deepLinks}}" wx:key="id" data-id="{{item.id}}" bindtap="handleOpenDeepLink">
+        <view class="entry-copy">
+          <view class="entry-title">{{item.title}}</view>
+          <view class="entry-desc">{{item.description}}</view>
+        </view>
+        <view class="entry-arrow">查看</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="cta-card">
+    <view class="cta-title">想看完整本命盘解读？</view>
+    <view class="cta-desc">总览页适合先认识自己，完整报告会展开你的情绪模式、关系表达和长期课题。</view>
+    <view class="cta-btn cta-btn-secondary" bindtap="goToAiChat">AI解答</view>
+    <view class="cta-btn" bindtap="goToFullReport">查看完整本命盘报告</view>
+  </view>
+
+  <view class="empty-card" wx:if="{{!loading && !sunSign && !moonSign && !ascendant}}">
+    <view class="empty-title">还没有读取到完整结果</view>
+    <view class="empty-desc">请先完成单人测算，再回到这里查看你的星盘总览。</view>
+  </view>
+</view>

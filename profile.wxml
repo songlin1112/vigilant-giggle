@@ -1,0 +1,97 @@
+﻿<view class="container">
+  <view class="field">
+    <text class="label">姓名</text>
+    <input class="input" placeholder="请输入姓名" value="{{name}}" bindinput="onNameInput" />
+  </view>
+
+  <view class="field">
+    <text class="label">性别</text>
+    <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+      <view class="picker">{{genderOptions[genderIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="field">
+    <text class="label">出生日期</text>
+    <picker mode="date" value="{{birthDate}}" bindchange="onDateChange">
+      <view class="picker">{{birthDate}}</view>
+    </picker>
+  </view>
+
+  <view class="field switch-row">
+    <text class="label">是否知道出生时间</text>
+    <switch checked="{{isTimeKnown}}" bindchange="onTimeKnownChange" />
+  </view>
+
+  <view class="field" wx:if="{{isTimeKnown}}">
+    <text class="label">出生时间</text>
+    <picker mode="time" value="{{birthTime}}" bindchange="onTimeChange">
+      <view class="picker">{{birthTime}}</view>
+    </picker>
+  </view>
+
+  <view class="field">
+    <text class="label">出生城市</text>
+    <input class="input" placeholder="请输入出生城市" value="{{birthCity}}" bindinput="onCityInput" />
+  </view>
+
+  <view class="field">
+    <text class="label">纬度：{{latitude || '-'}}</text>
+    <text class="label">经度：{{longitude || '-'}}</text>
+    <text class="label">时区：{{timezone || '-'}}</text>
+  </view>
+
+  <button class="save-btn" loading="{{saving}}" bindtap="onSave">保存资料</button>
+  <button class="resolve-btn" loading="{{resolving}}" bindtap="onResolveLocation">解析出生地</button>
+  <button class="chart-btn" loading="{{calculating}}" bindtap="onCalculateChart">计算星盘</button>
+  <button class="preview-btn" loading="{{previewGenerating}}" bindtap="onGeneratePreviewReport">生成预览报告</button>
+  <button class="full-btn" loading="{{fullGenerating}}" bindtap="onGenerateFullReport">生成完整报告</button>
+  <button class="pay-btn" wx:if="{{fullReportAccess.reportExists && !fullReportAccess.unlocked}}" loading="{{paying}}" bindtap="onPayUnlock">立即支付解锁</button>
+  <button class="order-btn" wx:if="{{fullReportAccess.reportExists && !fullReportAccess.unlocked}}" loading="{{creatingOrder}}" bindtap="onCreateFullOrder">创建完整报告订单</button>
+  <button class="mock-pay-btn" wx:if="{{fullReportAccess.reportExists && !fullReportAccess.unlocked}}" loading="{{mockingPay}}" bindtap="onMockPay">模拟支付完成</button>
+
+  <view class="field summary-box" wx:if="{{chartSummary.sunSign || chartSummary.moonSign || chartSummary.ascendant}}">
+    <text class="label">太阳星座：{{chartSummary.sunSign || '-'}}</text>
+    <text class="label">月亮星座：{{chartSummary.moonSign || '-'}}</text>
+    <text class="label">上升星座：{{chartSummary.ascendant || '-'}}</text>
+    <text class="label">可信度：{{chartSummary.confidenceLevel || '-'}}</text>
+    <text class="label">标签：{{chartSummary.summaryTagsText || '-'}}</text>
+  </view>
+
+  <view class="field preview-box" wx:if="{{previewReport.reportId}}">
+    <text class="label">预览报告</text>
+    <text class="label">太阳 / 月亮 / 上升：{{previewReport.sunSign || '-'}} / {{previewReport.moonSign || '-'}} / {{previewReport.ascendant || '-'}}</text>
+    <text class="label">标签：{{previewReport.summaryTagsText || '-'}}</text>
+    <text class="label">人格摘要：{{previewReport.personalitySummary || '-'}}</text>
+    <text class="label">情感风格：{{previewReport.loveStyleSummary || '-'}}</text>
+    <text class="label">工作风格：{{previewReport.workStyleSummary || '-'}}</text>
+  </view>
+
+  <view class="field full-box" wx:if="{{fullReportAccess.unlocked && fullReport.hasContent}}">
+    <text class="label">完整报告：{{fullReport.reportTitle || '-'}}</text>
+    <text class="label">太阳 / 月亮 / 上升：{{fullReport.sunSign || '-'}} / {{fullReport.moonSign || '-'}} / {{fullReport.ascendant || '-'}}</text>
+    <text class="label">标签：{{fullReport.summaryTagsText || '-'}}</text>
+    <text class="label">核心人格：{{fullReport.corePersonality || '-'}}</text>
+    <text class="label">情绪模式：{{fullReport.emotionalPattern || '-'}}</text>
+    <text class="label">关系需求：{{fullReport.relationshipNeeds || '-'}}</text>
+    <text class="label">工作风格：{{fullReport.workStyle || '-'}}</text>
+    <text class="label">金钱模式：{{fullReport.moneyPattern || '-'}}</text>
+    <text class="label">成长建议：{{fullReport.growthAdvice || '-'}}</text>
+  </view>
+
+  <view class="field full-box" wx:if="{{fullReportAccess.reportExists && !fullReportAccess.unlocked}}">
+    <text class="label">完整报告未解锁</text>
+    <text class="label">请先创建订单并完成支付后查看完整内容</text>
+  </view>
+
+  <view class="field access-box">
+    <text class="label">完整报告是否存在：{{fullReportAccess.reportExists ? '是' : '否'}}</text>
+    <text class="label">是否已解锁：{{fullReportAccess.unlocked ? '是' : '否'}}</text>
+    <text class="label">pay_status：{{fullReportAccess.payStatus}}</text>
+    <text class="label">latest_order_status：{{fullReportAccess.latestOrderStatus}}</text>
+    <text class="label">order_id：{{fullReportAccess.latestOrderId || '-'}}</text>
+    <text class="label">amount：{{fullReportAccess.latestOrderAmount || '-'}} {{fullReportAccess.latestOrderCurrency || ''}}</text>
+  </view>
+
+  <text class="tip">{{loadedText}}</text>
+</view>

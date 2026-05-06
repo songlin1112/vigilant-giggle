@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/chat/index",
+    "pages/single/form/index",
+    "pages/single/report/index",
+    "pages/single/full-report/index",
+    "pages/pair/pair",
+    "pages/pair/form/index",
+    "pages/pair/report/index",
+    "pages/pair/full-report/index",
+    "pages/orders/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "星盘关系局",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7f7",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

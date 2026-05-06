@@ -1,0 +1,77 @@
+﻿.container {
+  padding: 32rpx;
+}
+
+.field {
+  margin-bottom: 24rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 28rpx;
+  color: #374151;
+}
+
+.input,
+.picker {
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #d1d5db;
+  border-radius: 10rpx;
+  background: #ffffff;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.save-btn {
+  margin-top: 12rpx;
+}
+
+.resolve-btn {
+  margin-top: 16rpx;
+}
+
+.chart-btn {
+  margin-top: 16rpx;
+}
+
+.preview-btn {
+  margin-top: 16rpx;
+}
+
+.full-btn {
+  margin-top: 16rpx;
+}
+
+.pay-btn {
+  margin-top: 16rpx;
+}
+
+.order-btn {
+  margin-top: 16rpx;
+}
+
+.mock-pay-btn {
+  margin-top: 16rpx;
+}
+
+.summary-box,
+.preview-box,
+.full-box,
+.access-box {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border: 1rpx solid #d1d5db;
+  border-radius: 10rpx;
+  background: #ffffff;
+}
+
+.tip {
+  display: block;
+  margin-top: 20rpx;
+  color: #4b5563;
+}
